@@ -1,1 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accès Sécurisé</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            width: 80%;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #message-erreur {
+            color: red;
+            margin-top: 10px;
+            display: none;
+        }
+        #contenu-secret {
+            display: none;
+        }
+        h1.gagne {
+            color: #28a745;
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
 
+    <div id="login-section" class="container">
+        <h2>Entrez le code d'accès</h2>
+        <input type="password" id="code-input" placeholder="Code à 4 chiffres...">
+        <br>
+        <button onclick="verifierCode()">Valider</button>
+        <p id="message-erreur">Code incorrect, réessayez.</p>
+    </div>
+
+    <div id="contenu-secret" class="container">
+        <h1 class="gagne">Gagné !</h1>
+        <p>Félicitations, vous avez trouvé le bon code.</p>
+    </div>
+
+    <script>
+        function verifierCode() {
+            const codeSaisi = document.getElementById('code-input').value;
+            const codeCorrect = "2143"; // Ton code
+
+            if (codeSaisi === codeCorrect) {
+                // On cache le formulaire et on affiche le message de victoire
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('contenu-secret').style.display = 'block';
+            } else {
+                // On affiche un message d'erreur
+                document.getElementById('message-erreur').style.display = 'block';
+                document.getElementById('code-input').value = ""; // Vide le champ
+            }
+        }
+
+        // Permet de valider avec la touche "Entrée"
+        document.getElementById('code-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                verifierCode();
+            }
+        });
+    </script>
+
+</body>
+</html>
